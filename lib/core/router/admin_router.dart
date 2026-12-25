@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/auth/presentation/admin_auth_controller.dart';
 import '../../features/auth/presentation/admin_login_screen.dart';
+import '../../features/dashboard/presentation/admin_dashboard_screen.dart';
 import '../network/admin_dio_client.dart';
 import '../theme/admin_theme.dart';
 import '../utils/date_format_utils.dart';
@@ -86,7 +87,7 @@ final adminRouterProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(
             path: AdminRoutes.dashboard,
-            builder: (_, _) => const _PlaceholderPage(title: 'Dashboard'),
+            builder: (_, _) => const AdminDashboardScreen(),
           ),
           GoRoute(
             path: AdminRoutes.centres,
