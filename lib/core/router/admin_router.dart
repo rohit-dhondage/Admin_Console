@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/app_config/presentation/admin_app_config_screen.dart';
 import '../../features/auth/presentation/admin_auth_controller.dart';
 import '../../features/auth/presentation/admin_login_screen.dart';
 import '../../features/centres/presentation/admin_centres_screen.dart';
@@ -114,7 +115,7 @@ final adminRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: AdminRoutes.appConfig,
-            builder: (_, _) => const _PlaceholderPage(title: 'App Config'),
+            builder: (_, _) => const AdminAppConfigScreen(),
           ),
           GoRoute(
             path: AdminRoutes.auditLogs,
