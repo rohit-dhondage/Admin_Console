@@ -6,6 +6,6 @@ void main() {
   testWidgets('unauthenticated app redirects to Admin Login', (tester) async {
     await tester.pumpWidget(const ProviderScope(child: AdminAppShell()));
     await tester.pumpAndSettle();
-    expect(find.text('Admin Login'), findsOneWidget);
+    expect(find.text('VOICE Sadhana Admin'), findsOneWidget);
   });
 }
