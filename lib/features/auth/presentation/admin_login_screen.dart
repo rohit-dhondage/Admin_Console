@@ -130,6 +130,7 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
                         enabled: !auth.isSubmitting && !auth.isLockedOut,
                         keyboardType: TextInputType.emailAddress,
                         autofillHints: const <String>[AutofillHints.email],
+                        textInputAction: TextInputAction.next,
                         onChanged: (_) => setState(() {}),
                         onSubmitted: (_) => _submitCredentials(),
                         decoration: InputDecoration(
@@ -265,27 +266,30 @@ class _Banner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(AdminSpacing.sm),
-        child: Row(
-          children: [
-            Icon(icon, size: 18, color: textColor),
-            const SizedBox(width: AdminSpacing.xs),
-            Expanded(
-              child: Text(
-                message,
-                style: Theme.of(context)
-                    .textTheme
-                    .bodySmall
-                    ?.copyWith(color: textColor),
+    return Semantics(
+      liveRegion: true,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(AdminSpacing.sm),
+          child: Row(
+            children: [
+              Icon(icon, size: 18, color: textColor),
+              const SizedBox(width: AdminSpacing.xs),
+              Expanded(
+                child: Text(
+                  message,
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.copyWith(color: textColor),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

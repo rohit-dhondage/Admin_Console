@@ -308,9 +308,20 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            'Users Directory & Admin Actions',
-            style: Theme.of(context).textTheme.headlineSmall,
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Users Directory & Admin Actions',
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+              ),
+              IconButton(
+                tooltip: 'Refresh users',
+                onPressed: _loading ? null : _load,
+                icon: const Icon(Icons.refresh),
+              ),
+            ],
           ),
           const SizedBox(height: AdminSpacing.sm),
           Row(
@@ -360,7 +371,9 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
                                           child: SingleChildScrollView(
                                             scrollDirection: Axis.horizontal,
                                             child: SingleChildScrollView(
-                                              child: DataTable(
+                                              child: Semantics(
+                                                label: 'Users directory table',
+                                                child: DataTable(
                                                 columns: const [
                                                   DataColumn(label: Text('Member ID')),
                                                   DataColumn(label: Text('Name')),
@@ -399,6 +412,7 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
                                                       ],
                                                     ),
                                                 ],
+                                              ),
                                               ),
                                             ),
                                           ),

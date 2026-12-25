@@ -259,9 +259,20 @@ class _AdminRequestsScreenState extends ConsumerState<AdminRequestsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            'Workflow Requests & Override Queue',
-            style: Theme.of(context).textTheme.headlineSmall,
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Workflow Requests & Override Queue',
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+              ),
+              IconButton(
+                tooltip: 'Refresh requests',
+                onPressed: _loading ? null : _load,
+                icon: const Icon(Icons.refresh),
+              ),
+            ],
           ),
           const SizedBox(height: AdminSpacing.sm),
           Wrap(
@@ -373,7 +384,9 @@ class _AdminRequestsScreenState extends ConsumerState<AdminRequestsScreen> {
                                           child: SingleChildScrollView(
                                             scrollDirection: Axis.horizontal,
                                             child: SingleChildScrollView(
-                                              child: DataTable(
+                                              child: Semantics(
+                                                label: 'Workflow requests table',
+                                                child: DataTable(
                                                 columns: const [
                                                   DataColumn(label: Text('Type')),
                                                   DataColumn(label: Text('Requester')),
@@ -410,6 +423,7 @@ class _AdminRequestsScreenState extends ConsumerState<AdminRequestsScreen> {
                                                       ],
                                                     ),
                                                 ],
+                                              ),
                                               ),
                                             ),
                                           ),

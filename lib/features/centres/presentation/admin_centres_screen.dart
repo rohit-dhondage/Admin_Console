@@ -341,7 +341,9 @@ class AdminCentresScreen extends ConsumerWidget {
                   child: SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: SingleChildScrollView(
-                      child: DataTable(
+                      child: Semantics(
+                        label: 'Centres governance table',
+                        child: DataTable(
                         columns: const [
                           DataColumn(label: Text('Code')),
                           DataColumn(label: Text('Name')),
@@ -420,6 +422,7 @@ class AdminCentresScreen extends ConsumerWidget {
                       ),
                     ),
                   ),
+                ),
                 );
               },
             ),

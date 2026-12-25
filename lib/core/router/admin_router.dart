@@ -230,17 +230,20 @@ class _AdminConsoleShell extends ConsumerWidget {
       ),
       body: Row(
         children: [
-          NavigationRail(
-            extended: extended,
-            selectedIndex: _selectedIndex,
-            onDestinationSelected: (idx) => context.go(_kNavItems[idx].path),
-            destinations: [
-              for (final item in _kNavItems)
-                NavigationRailDestination(
-                  icon: Icon(item.icon),
-                  label: Text(item.label),
-                ),
-            ],
+          Semantics(
+            label: 'Admin console navigation',
+            child: NavigationRail(
+              extended: extended,
+              selectedIndex: _selectedIndex,
+              onDestinationSelected: (idx) => context.go(_kNavItems[idx].path),
+              destinations: [
+                for (final item in _kNavItems)
+                  NavigationRailDestination(
+                    icon: Icon(item.icon),
+                    label: Text(item.label),
+                  ),
+              ],
+            ),
           ),
           const VerticalDivider(width: 1),
           Expanded(child: child),

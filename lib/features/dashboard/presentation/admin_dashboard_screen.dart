@@ -125,36 +125,39 @@ class AdminDashboardScreen extends ConsumerWidget {
                 Card(
                   child: SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
-                    child: DataTable(
-                      columns: const [
-                        DataColumn(label: Text('Request Type')),
-                        DataColumn(label: Text('Pending Count'), numeric: true),
-                        DataColumn(label: Text('Older than 7d'), numeric: true),
-                        DataColumn(label: Text('Max Age (days)'), numeric: true),
-                        DataColumn(label: Text('Action')),
-                      ],
-                      rows: [
-                        for (final b in summary.pendingByType)
-                          DataRow(
-                            cells: [
-                              DataCell(Text(b.type.replaceAll('_', ' '))),
-                              DataCell(Text(_n(b.count))),
-                              DataCell(Text(_n(b.olderThan7DaysCount))),
-                              DataCell(Text(_n(b.maxAgeDays))),
-                              DataCell(
-                                TextButton(
-                                  onPressed: () => context.go(
-                                    '${AdminRoutes.requests}?type=${b.type}&status=PENDING',
-                                  ),
-                                  child: Text(
-                                    'Open Queue',
-                                    style: TextStyle(color: scheme.primary),
+                    child: Semantics(
+                      label: 'Pending requests by type table',
+                      child: DataTable(
+                        columns: const [
+                          DataColumn(label: Text('Request Type')),
+                          DataColumn(label: Text('Pending Count'), numeric: true),
+                          DataColumn(label: Text('Older than 7d'), numeric: true),
+                          DataColumn(label: Text('Max Age (days)'), numeric: true),
+                          DataColumn(label: Text('Action')),
+                        ],
+                        rows: [
+                          for (final b in summary.pendingByType)
+                            DataRow(
+                              cells: [
+                                DataCell(Text(b.type.replaceAll('_', ' '))),
+                                DataCell(Text(_n(b.count))),
+                                DataCell(Text(_n(b.olderThan7DaysCount))),
+                                DataCell(Text(_n(b.maxAgeDays))),
+                                DataCell(
+                                  TextButton(
+                                    onPressed: () => context.go(
+                                      '${AdminRoutes.requests}?type=${b.type}&status=PENDING',
+                                    ),
+                                    child: Text(
+                                      'Open Queue',
+                                      style: TextStyle(color: scheme.primary),
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
-                          ),
-                      ],
+                              ],
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -185,37 +188,41 @@ class _MetricCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 280,
-      child: Card(
-        child: InkWell(
-          borderRadius: BorderRadius.circular(12),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(AdminSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Icon(icon, size: 20),
-                    const SizedBox(width: AdminSpacing.xs),
-                    Expanded(
-                      child: Text(
-                        title,
-                        style: Theme.of(context).textTheme.labelLarge,
+    return Semantics(
+      button: true,
+      label: '$title: $value. $subtitle',
+      child: SizedBox(
+        width: 280,
+        child: Card(
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(AdminSpacing.md),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(icon, size: 20),
+                      const SizedBox(width: AdminSpacing.xs),
+                      Expanded(
+                        child: Text(
+                          title,
+                          style: Theme.of(context).textTheme.labelLarge,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AdminSpacing.sm),
-                Text(
-                  value,
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-                const SizedBox(height: AdminSpacing.xs),
-                AdminStatusChip(label: subtitle, tone: tone),
-              ],
+                    ],
+                  ),
+                  const SizedBox(height: AdminSpacing.sm),
+                  Text(
+                    value,
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                  const SizedBox(height: AdminSpacing.xs),
+                  AdminStatusChip(label: subtitle, tone: tone),
+                ],
+              ),
             ),
           ),
         ),
