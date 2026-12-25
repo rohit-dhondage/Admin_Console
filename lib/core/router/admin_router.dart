@@ -4,7 +4,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/auth/presentation/admin_auth_controller.dart';
 import '../../features/auth/presentation/admin_login_screen.dart';
+import '../../features/centres/presentation/admin_centres_screen.dart';
 import '../../features/dashboard/presentation/admin_dashboard_screen.dart';
+import '../../features/requests/presentation/admin_requests_screen.dart';
+import '../../features/users/presentation/admin_users_screen.dart';
+import '../../features/users/presentation/counsellor_reassign_screen.dart';
 import '../network/admin_dio_client.dart';
 import '../theme/admin_theme.dart';
 import '../utils/date_format_utils.dart';
@@ -91,20 +95,22 @@ final adminRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: AdminRoutes.centres,
-            builder: (_, _) => const _PlaceholderPage(title: 'Centres'),
+            builder: (_, _) => const AdminCentresScreen(),
           ),
           GoRoute(
             path: AdminRoutes.requests,
-            builder: (_, _) => const _PlaceholderPage(title: 'Requests'),
+            builder: (_, state) => AdminRequestsScreen(
+              initialType: state.uri.queryParameters['type'],
+              initialStatus: state.uri.queryParameters['status'],
+            ),
           ),
           GoRoute(
             path: AdminRoutes.users,
-            builder: (_, _) => const _PlaceholderPage(title: 'Users'),
+            builder: (_, _) => const AdminUsersScreen(),
           ),
           GoRoute(
             path: AdminRoutes.counsellorReassign,
-            builder: (_, _) =>
-                const _PlaceholderPage(title: 'Counsellor Reassignment'),
+            builder: (_, _) => const CounsellorReassignScreen(),
           ),
           GoRoute(
             path: AdminRoutes.appConfig,
